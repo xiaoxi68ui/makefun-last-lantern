@@ -1,8 +1,10 @@
-// EIGHT LIES IN KITE HARBOR (Node 22, standard library only): a
-// spot-the-difference game where every wrong tap puts out a street lamp
-// and every clue can be spent on a hint or banked for time and points.
-// 40 scenes, 320 named differences with 7 lie tags, 12 real tools,
-// 60 charms. The game is this directory's
+// EIGHT LIES IN KITE HARBOR (Node 22, standard library only): name the
+// lie or lose a lamp — bank the clue or hunt in the dark. A
+// spot-the-difference game where tapping a difference only earns the
+// right to name it from 3 tag cards; a wrong tap or a wrong name puts
+// out a street lamp, and every clue can be spent on a hint or banked
+// for time and points. 60 scenes, 480 named differences with 7 lie
+// tags, 12 real tools, 80 charms. The game is this directory's
 // game/ folder, plain static files a desktop browser loads offline
 // (game/index.html and its ES modules, no library, no network request).
 // This program hands it in: it copies game/ and screenshots/ to /output
