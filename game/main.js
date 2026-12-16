@@ -1,5 +1,5 @@
-// THE LAST LANTERN: every wrong tap puts out a lantern — bank the
-// clue or hunt in the dark. 40 scenes, 320 differences, 12 tools,
+// EIGHT LIES IN KITE HARBOR: every wrong tap puts out a lamp — bank
+// the clue or hunt in the dark. 40 scenes, 320 differences, 12 tools,
 // 60 charms. Static files only, no network, keyboard and mouse.
 import { newHunt, tap, tick, useTool, spendClueOnHint, bank, starsFor } from './js/game-core.js';
 import { PANELS, panelAt } from './js/render/layout-1280x720.js';
@@ -13,12 +13,12 @@ import { drawToolOverlays } from './js/render/hint-compass-bell-overlays.js';
 import { drawMap, mapCellAt } from './js/render/map-40-scenes.js';
 import { drawLedger } from './js/render/ledger-big-numbers.js';
 import { drawCodex, drawHelp, drawResult } from './js/render/codex-help-result.js';
-import { drawNav, screenForKey } from './js/render/nav-five-screens.js';
+import { screenForKey } from './js/render/nav-five-screens.js';
 import { drawThumbnailStrip } from './js/render/thumbnail-strip.js';
 import { loadSave, storeSave } from './js/state/save-sanitize-never-crash.js';
 import { applyWin } from './js/state/stars-and-unlocks.js';
 import { HEROES, SKIES } from './js/scenes/40-scenes-10-heroes-4-skies.js';
-import { KINDS } from './js/scenes/320-differences-8-per-scene.js';
+import { KINDS, differencesFor } from './js/scenes/320-differences-8-per-scene.js';
 import { makeCursor, moveCursor, drawCursor } from './js/input/keyboard-cursor-enter-tap.js';
 import { sound } from './js/audio/webaudio-lantern-bells.js';
 import { TOOLS } from './js/tools/12-tools-all-real.js';
@@ -133,6 +133,11 @@ function preset(name) {
     scenesWon: 24, bestScore: 8450,
   };
   for (let i = 0; i < 24; i++) save.stars[i] = 1 + (i % 3);
+  for (let i = 0; i < 24; i++) {
+    for (const d of differencesFor(i)) {
+      save.kindCounts[d.kind] = (save.kindCounts[d.kind] || 0) + 1;
+    }
+  }
   save.charms = Array.from({ length: 34 }, (_, i) => `preset-${i}`);
   if (name === 'cover') {
     startScene(10); // Paper Whale at Festival
@@ -143,7 +148,7 @@ function preset(name) {
     state.toast = 'FOUND: THE FAN FOLDED SHUT +450';
     state.toastAt = 47.9;
     state.magnifierUntil = 999;
-    pointer = { x: 652 + 306, y: 92 + 300 }; // lens over the teal sash
+    pointer = { x: 652 + 96, y: 92 + 238 }; // small lens over the kite lie, clear of the whale
   } else if (name === 'map') {
     startScene(17); screen = 'map';
   } else if (name === 'dark') {
@@ -182,7 +187,7 @@ function frame(tms) {
     drawHud(ctx, state);
     PANELS.forEach((panel, i) => {
       drawPanel(ctx, panel, state, i === 1, time);
-      drawFoundRings(ctx, panel, state, foundAt);
+      drawFoundRings(ctx, panel, state, foundAt, i === 1);
     });
     drawToolOverlays(ctx, PANELS, state, time);
     if (state.magnifierUntil > state.now) {
@@ -191,13 +196,12 @@ function frame(tms) {
         const panel = PANELS[local.panel];
         drawMagnifier(ctx, panel, pointer, () => {
           drawPanel(ctx, panel, state, local.panel === 1, time);
-          drawFoundRings(ctx, panel, state, foundAt);
+          drawFoundRings(ctx, panel, state, foundAt, local.panel === 1);
         });
       }
     }
     if (cursor.visible) drawCursor(ctx, PANELS[cursor.panel], cursor);
     drawTools(ctx, state, drawer);
-    drawNav(ctx, screen);
     drawToast(ctx, state, 1280);
     if (state.paused) drawHelp(ctx);
     if (state.over) drawResult(ctx, state, starsFor(state));
