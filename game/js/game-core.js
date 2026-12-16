@@ -1,8 +1,8 @@
 // Core hunt state machine, DOM-free so node tests can play every scene
 // to completion: tap a lie, name it from 3 tag cards to ring it found,
 // miss or misname and a lantern dies; tools, bank, win and lose.
-import { sceneAt } from './scenes/60-scenes-15-heroes-4-skies.js';
-import { differencesFor } from './scenes/480-differences-8-per-scene.js';
+import { sceneAt } from './scenes/120-scenes-15-heroes-8-skies.js';
+import { differencesFor } from './scenes/960-differences-8-per-scene.js';
 import { decoysFor } from './scenes/3-moth-decoys-per-scene.js';
 import { freshCharges, toolById } from './tools/12-tools-all-real.js';
 import { wrongTap, MAX_LANTERNS } from './lantern/wrong-tap-puts-out-a-lantern.js';
