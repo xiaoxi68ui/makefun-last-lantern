@@ -29,6 +29,7 @@ export function drawHelp(ctx) {
   ctx.fillText('HOW TO KEEP THE STREET LIT', 640, 110);
   const lines = [
     'Two pictures. One lamp lies: 8 differences hide between them.',
+    'Found lies wear tags: RECOLOURED, TURNED, VANISHED, FOLDED and more.',
     'Tap a difference in either picture to ring it. 5 LEFT counts down.',
     'WRONG TAP = ONE LAMP OUT. Six lanterns, then the street goes dark.',
     'Moths are decoys: identical in both pictures, costly to tap.',
