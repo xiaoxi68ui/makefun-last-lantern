@@ -7,11 +7,11 @@ import { ringScale } from '../game/js/feedback/found-ring-overshoot.js';
 import { fmtClock } from '../game/js/render/cover-hud-wrong-tap.js';
 import { makeCursor, moveCursor } from '../game/js/input/keyboard-cursor-enter-tap.js';
 import { toolButtons, toolAt } from '../game/js/render/tool-drawer.js';
-import { mapCellAt } from '../game/js/render/map-60-scenes.js';
+import { mapCellAt } from '../game/js/render/map-120-scenes.js';
 
 test('sanitize clamps forged saves to sane ranges', () => {
   const s = sanitizeSave({ unlocked: 9999, stars: { 0: 99, x: 3, 59: 2, 75: 2 }, charms: [1, 'a'], banked: -5 });
-  assert.equal(s.unlocked, 60);
+  assert.equal(s.unlocked, 120);
   assert.equal(s.stars[0], 3);
   assert.equal(s.stars[59], 2);
   assert.equal(s.stars[75], undefined);
@@ -35,7 +35,7 @@ test('panels cover 68% of the frame and hit-test both sides', () => {
   assert.equal(panelAt(100, 200).panel, 0);
   assert.equal(panelAt(900, 200).panel, 1);
   assert.equal(panelAt(640, 200), null);
-  assert.match(STRIP, /60 SCENES · 480 DIFFERENCES · 12 TOOLS · 80 CHARMS/);
+  assert.match(STRIP, /120 SCENES · 960 DIFFERENCES · 12 TOOLS · 140 CHARMS/);
 });
 test('ring overshoot, clock format, cursor clamp, buttons, map cells', () => {
   assert.ok(ringScale(0.1) > 1);
@@ -50,6 +50,6 @@ test('ring overshoot, clock format, cursor clamp, buttons, map cells', () => {
   assert.equal(toolAt(buttons, buttons[0].x + 5, buttons[0].y + 5), 'hint');
   assert.equal(toolButtons(true).length, 12);
   assert.equal(mapCellAt(42, 125), 0);
-  assert.equal(mapCellAt(37 + 9 * 121 + 58, 120 + 5 * 79 + 37), 59);
+  assert.equal(mapCellAt(37 + 14 * 81 + 38, 120 + 7 * 63 + 29), 119);
   assert.equal(mapCellAt(10, 10), -1);
 });

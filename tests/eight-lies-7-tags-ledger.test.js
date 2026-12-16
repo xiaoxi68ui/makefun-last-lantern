@@ -1,9 +1,9 @@
 // Eight lies wear seven tags: every kind is tagged, the ledger sums
-// per-kind finds by tag, and 52 won scenes tag exactly 416 finds.
+// per-kind finds by tag, and 104 won scenes tag exactly 832 finds.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LIE_TAGS, TAG_ORDER, tagForKind, lieLedger } from '../game/js/scenes/eight-lies-7-tags-18-kinds.js';
-import { KINDS, differencesFor } from '../game/js/scenes/480-differences-8-per-scene.js';
+import { KINDS, differencesFor } from '../game/js/scenes/960-differences-8-per-scene.js';
 
 test('all 18 kinds carry one of the 7 lie tags', () => {
   assert.equal(Object.keys(LIE_TAGS).length, 18);
@@ -28,12 +28,12 @@ test('lie ledger groups kind counts by tag and totals them', () => {
   assert.deepEqual(lieLedger({}).rows.map((r) => r.tag), TAG_ORDER);
 });
 
-test('52 won scenes tag exactly 416 finds, cover scene tags are true', () => {
+test('104 won scenes tag exactly 832 finds, cover scene tags are true', () => {
   const kindCounts = {};
-  for (let i = 0; i < 52; i++) {
+  for (let i = 0; i < 104; i++) {
     for (const d of differencesFor(i)) kindCounts[d.kind] = (kindCounts[d.kind] || 0) + 1;
   }
-  assert.equal(lieLedger({ kindCounts }).total, 416);
+  assert.equal(lieLedger({ kindCounts }).total, 832);
   const cover = differencesFor(10);
   assert.deepEqual([0, 2, 4].map((slot) => tagForKind(cover[slot].kind)),
     ['RECOLOURED', 'FOLDED', 'UNTIED']);

@@ -5,8 +5,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { newHunt, tap, chooseTag } from '../game/js/game-core.js';
-import { SCENES } from '../game/js/scenes/60-scenes-15-heroes-4-skies.js';
-import { differencesFor } from '../game/js/scenes/480-differences-8-per-scene.js';
+import { SCENES } from '../game/js/scenes/120-scenes-15-heroes-8-skies.js';
+import { differencesFor } from '../game/js/scenes/960-differences-8-per-scene.js';
 import { TAG_ORDER, tagForKind } from '../game/js/scenes/eight-lies-7-tags-18-kinds.js';
 import { tagChoicesFor, tagCardButtons, tagCardAt } from '../game/js/lantern/name-the-lie-3-tag-cards.js';
 
