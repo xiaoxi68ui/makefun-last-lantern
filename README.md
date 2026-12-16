@@ -1,4 +1,4 @@
-# THE LAST LANTERN: every wrong tap puts out a lantern — bank the clue or hunt in the dark. 40 scenes, 320 differences, 12 tools, 60 charms
+# Eight Lies in Kite Harbor: every wrong tap puts out a lamp — bank the clue or hunt in the dark. 40 scenes, 320 differences, 12 tools, 60 charms
 
 [![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/xiaoxi68ui/makefun-last-lantern/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
@@ -8,6 +8,9 @@ Two pictures of a lantern street. One lamp lies: 8 differences hide
 between THE TRUTH and ONE LAMP LIES — a moon that changed color, a
 crimson sash turned teal, a fan folded shut. Tap a difference in
 either picture to ring it; the counter counts down from 8 LEFT.
+Every found lie wears its tag — RECOLOURED, TURNED, VANISHED, FOLDED,
+RESHAPED, DARKENED or UNTIED — and the lie ledger counts your finds
+by tag across all 40 scenes.
 
 **WRONG TAP = ONE LAMP OUT.** Six street lanterns burn under each
 picture. Every miss — and every moth decoy, identical in both
@@ -22,7 +25,8 @@ hunting in the dark. That choice is the game.
   Whale, Moon Gate, Drum Bridge, Spice Mill, Cat Shrine, Star Ferris,
   Ink Pagoda, Dawn Ship) x 4 skies (Dusk, Night, Festival, Dawn)
 - **320 differences** — 8 named differences per scene, 16 rotating
-  kinds plus the moon and sash signatures, 3 moth decoys per scene
+  kinds plus the moon and sash signatures, 3 moth decoys per scene,
+  every kind tagged (7 lie tags) and counted in the ledger
 - **12 tools, all real** — Hint Ring, Magnifier 2.2x, Freeze Clock,
   Relight, Glass Shield, Moth Net, Compass, Truth Bell, Dawn Anchor,
   Spyglass, Quadrant Chart, Spare Lantern
