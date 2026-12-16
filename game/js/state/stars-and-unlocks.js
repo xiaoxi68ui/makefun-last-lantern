@@ -2,7 +2,7 @@
 // award charms: the scene charm, kind charms at 5 finds, street honors.
 export function applyWin(save, sceneIndex, stars, state) {
   save.stars[sceneIndex] = Math.max(save.stars[sceneIndex] || 0, stars);
-  save.unlocked = Math.min(40, Math.max(save.unlocked, sceneIndex + 2));
+  save.unlocked = Math.min(60, Math.max(save.unlocked, sceneIndex + 2));
   save.scenesWon = Object.keys(save.stars).filter((k) => save.stars[k] > 0).length;
   save.bestScore = Math.max(save.bestScore, state.score);
   const award = (id) => { if (!save.charms.includes(id)) save.charms.push(id); };
