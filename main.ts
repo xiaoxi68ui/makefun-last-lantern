@@ -3,8 +3,8 @@
 // spot-the-difference game where tapping a difference only earns the
 // right to name it from 3 tag cards; a wrong tap or a wrong name puts
 // out a street lamp, and every clue can be spent on a hint or banked
-// for time and points. 60 scenes, 480 named differences with 7 lie
-// tags, 12 real tools, 80 charms. The game is this directory's
+// for time and points. 120 scenes, 960 named differences with 7 lie
+// tags, 12 real tools, 140 charms. The game is this directory's
 // game/ folder, plain static files a desktop browser loads offline
 // (game/index.html and its ES modules, no library, no network request).
 // This program hands it in: it copies game/ and screenshots/ to /output

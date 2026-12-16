@@ -1,4 +1,4 @@
-# Eight Lies in Kite Harbor: name the lie or lose a lamp — bank the clue or hunt in the dark. 60 scenes, 480 differences, 12 tools, 80 charms
+# Eight Lies in Kite Harbor: name the lie or lose a lamp — bank the clue or hunt in the dark. 120 scenes, 960 differences, 12 tools, 140 charms
 
 [![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/xiaoxi68ui/makefun-last-lantern/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
@@ -11,7 +11,7 @@ either picture and it is not found yet: NAME THE LIE. Three tag cards
 rise — the true tag and two decoys — and only naming it right
 (RECOLOURED, TURNED, VANISHED, FOLDED, RESHAPED, DARKENED or UNTIED)
 rings it found. The counter counts down from 8 LEFT, and the lie
-ledger counts your finds by tag across all 60 scenes.
+ledger counts your finds by tag across all 120 scenes.
 
 **WRONG TAP OR WRONG NAME = ONE LAMP OUT.** Six street lanterns burn
 under each picture. Every miss, every moth decoy (identical in both
@@ -23,18 +23,18 @@ hunting in the dark. That choice is the game.
 
 ## Scale
 
-- **60 scenes** — 15 giant heroes (Lantern Arch, Tea Tower, Paper
+- **120 scenes** — 15 giant heroes (Lantern Arch, Tea Tower, Paper
   Whale, Moon Gate, Drum Bridge, Spice Mill, Cat Shrine, Star Ferris,
   Ink Pagoda, Dawn Ship, Turtle Inn, Paper Dragon, Clock Tower, Giant
-  Octopus, Beacon Lighthouse) x 4 skies (Dusk, Night, Festival, Dawn)
-- **480 differences** — 8 named differences per scene, 16 rotating
+  Octopus, Beacon Lighthouse) x 8 skies (Dusk, Night, Festival, Dawn, Rain, Snow, Ember, Aurora)
+- **960 differences** — 8 named differences per scene, 16 rotating
   kinds plus the moon and sash signatures, 3 moth decoys per scene,
   every kind tagged (7 lie tags), named from 3 tag cards to ring
   found, and counted in the ledger
 - **12 tools, all real** — Hint Ring, Magnifier 2.2x, Freeze Clock,
   Relight, Glass Shield, Moth Net, Compass, Truth Bell, Dawn Anchor,
   Spyglass, Quadrant Chart, Spare Lantern
-- **80 charms** — one per scene, one per difference kind mastered,
+- **140 charms** — one per scene, one per difference kind mastered,
   four street honors; stars, unlocks, a ledger of tool uses
 
 ## Play
@@ -49,6 +49,6 @@ P pause. No network, no build step, synthesized WebAudio bells.
 
 `node main.ts` copies `game/` and `screenshots/` to
 `MAKEFUN_OUTPUT_DIR` (or `/output`) and writes `dossier.json` with the
-kit's `buildDossier`. Tests: `node --test "tests/*.test.js"` — all 60
+kit's `buildDossier`. Tests: `node --test "tests/*.test.js"` — all 120
 scenes cleared by tapping and naming, every tool proven to change
 state, forged saves sanitized.
