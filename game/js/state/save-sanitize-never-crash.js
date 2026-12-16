@@ -8,9 +8,9 @@ const int = (v, lo, hi, d) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Ma
 export function sanitizeSave(raw) {
   const s = defaultSave();
   if (!raw || typeof raw !== 'object') return s;
-  s.unlocked = int(raw.unlocked, 1, 60, 1);
+  s.unlocked = int(raw.unlocked, 1, 120, 1);
   s.banked = int(raw.banked, 0, 99999, 0);
-  s.scenesWon = int(raw.scenesWon, 0, 60, 0);
+  s.scenesWon = int(raw.scenesWon, 0, 120, 0);
   s.bestScore = int(raw.bestScore, 0, 9999999, 0);
   if (raw.stars && typeof raw.stars === 'object') {
     for (const [k, v] of Object.entries(raw.stars)) {
@@ -18,7 +18,7 @@ export function sanitizeSave(raw) {
       if (i >= 0) s.stars[i] = int(v, 0, 3, 0);
     }
   }
-  if (Array.isArray(raw.charms)) s.charms = raw.charms.filter((c) => typeof c === 'string').slice(0, 80);
+  if (Array.isArray(raw.charms)) s.charms = raw.charms.filter((c) => typeof c === 'string').slice(0, 140);
   for (const field of ['kindCounts', 'toolUses']) {
     if (raw[field] && typeof raw[field] === 'object') {
       for (const [k, v] of Object.entries(raw[field])) {
