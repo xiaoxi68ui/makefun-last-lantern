@@ -17,9 +17,9 @@ export function drawLedger(ctx, save) {
   ctx.fillText('Every lantern kept, every clue banked, every lie tagged.', 40, 98);
   const toolTotal = Object.values(save.toolUses).reduce((a, b) => a + b, 0);
   const cards = [
-    [`${totalStars(save)}/120`, 'STARS', '#ffd166'],
-    [`${save.charms.length}/60`, 'CHARMS', '#ff8fa3'],
-    [`${save.scenesWon}/40`, 'SCENES WON', '#7fe0c3'],
+    [`${totalStars(save)}/180`, 'STARS', '#ffd166'],
+    [`${save.charms.length}/80`, 'CHARMS', '#ff8fa3'],
+    [`${save.scenesWon}/60`, 'SCENES WON', '#7fe0c3'],
     [`${toolTotal}`, 'TOOL USES', '#8be9fd'],
     [`${save.banked}`, 'CLUES BANKED', '#c3a6ff'],
   ];

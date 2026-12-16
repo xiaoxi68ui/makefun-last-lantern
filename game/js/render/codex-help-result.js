@@ -1,24 +1,24 @@
-// Codex (60 charms), help overlay and the win/lose settlement card.
-import { CHARMS } from '../state/60-charms-codex.js';
+// Codex (80 charms), help overlay and the win/lose settlement card.
+import { CHARMS } from '../state/80-charms-codex.js';
 
 export function drawCodex(ctx, save) {
   ctx.fillStyle = '#171233'; ctx.fillRect(0, 0, 1280, 720);
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   ctx.fillStyle = '#ff8fa3';
   ctx.font = '900 54px system-ui, sans-serif';
-  ctx.fillText(`60 CHARMS — ${save.charms.length}/60`, 40, 54);
+  ctx.fillText(`80 CHARMS — ${save.charms.length}/80`, 40, 54);
   ctx.fillStyle = '#cfe0ff';
   ctx.font = '800 22px system-ui, sans-serif';
   ctx.fillText('One per scene, one per difference kind mastered, four street honors.', 40, 100);
   CHARMS.forEach((charm, i) => {
-    const col = i % 4, row = Math.floor(i / 4);
-    const x = 40 + col * 306, y = 132 + row * 37;
+    const col = i % 5, row = Math.floor(i / 5);
+    const x = 40 + col * 244, y = 132 + row * 34;
     const owned = save.charms.includes(charm.id);
     ctx.fillStyle = owned ? '#ffd166' : '#4a4560';
-    ctx.beginPath(); ctx.arc(x + 13, y, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 11, y, 10, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = owned ? '#fff8e7' : '#8b84ad';
-    ctx.font = '700 17px system-ui, sans-serif';
-    ctx.fillText(charm.name, x + 34, y, 262);
+    ctx.font = '700 15px system-ui, sans-serif';
+    ctx.fillText(charm.name, x + 28, y, 208);
   });
 }
 export function drawHelp(ctx) {
@@ -29,18 +29,19 @@ export function drawHelp(ctx) {
   ctx.fillText('HOW TO KEEP THE STREET LIT', 640, 110);
   const lines = [
     'Two pictures. One lamp lies: 8 differences hide between them.',
-    'Found lies wear tags: RECOLOURED, TURNED, VANISHED, FOLDED and more.',
-    'Tap a difference in either picture to ring it. 5 LEFT counts down.',
-    'WRONG TAP = ONE LAMP OUT. Six lanterns, then the street goes dark.',
+    'Tap a difference, then NAME THE LIE: pick its tag from 3 cards.',
+    'Tags: RECOLOURED, TURNED, VANISHED, FOLDED, RESHAPED, DARKENED, UNTIED.',
+    'Name it right to ring it found. Click a card or press 1, 2, 3.',
+    'WRONG TAP OR WRONG NAME = ONE LAMP OUT. Six lanterns, then dark.',
     'Moths are decoys: identical in both pictures, costly to tap.',
     'Every find earns a clue. H spends it on a hint ring.',
     'B banks it instead: +6 seconds and +150 points, hunt on in the dark.',
     '12 tools (T), keyboard cursor (arrows + Enter), M map, C charms, L ledger.',
-    'Clear all 40 scenes before dawn. Press any key to play.',
+    'Clear all 60 scenes before dawn. Press any key to play.',
   ];
   ctx.fillStyle = '#fff8e7';
   ctx.font = '700 27px system-ui, sans-serif';
-  lines.forEach((line, i) => ctx.fillText(line, 640, 200 + i * 52, 1160));
+  lines.forEach((line, i) => ctx.fillText(line, 640, 192 + i * 48, 1160));
 }
 export function drawResult(ctx, state, stars) {
   ctx.fillStyle = 'rgba(10,8,28,.82)'; ctx.fillRect(0, 0, 1280, 720);

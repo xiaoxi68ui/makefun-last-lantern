@@ -28,8 +28,8 @@ export function drawHud(ctx, state) {
   ctx.fillStyle = '#ff6b6b';
   ctx.font = '900 29px system-ui, sans-serif';
   ctx.fillText('WRONG TAP = LAMP OUT', 18, 72);
-  // scene pill: where you are in the 40, big enough to read small
-  const pill = `SCENE ${state.sceneIndex + 1}/40`;
+  // scene pill: where you are in the 60, big enough to read small
+  const pill = `SCENE ${state.sceneIndex + 1}/60`;
   ctx.font = '900 25px system-ui, sans-serif';
   const pw = ctx.measureText(pill).width + 36;
   ctx.fillStyle = '#2e2560';

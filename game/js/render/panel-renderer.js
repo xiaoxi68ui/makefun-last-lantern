@@ -1,7 +1,7 @@
 // One panel of the pair: sky, stars, hero, street, lanterns, moths and
 // the difference elements. The lie panel differs only at the 8 slots.
 import { rng } from '../rng/seeded-deterministic.js';
-import { drawHero, lantern } from '../heroes/10-giant-heroes.js';
+import { drawHero, lantern } from '../heroes/15-giant-heroes.js';
 import { drawDifference, drawMoon, drawMoth } from './difference-elements.js';
 import { darkness } from '../lantern/wrong-tap-puts-out-a-lantern.js';
 

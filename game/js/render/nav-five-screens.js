@@ -1,9 +1,9 @@
-// Screen keys, always hinted in the footer corner: PLAY / MAP 40 /
-// CHARMS 60 / LEDGER / HELP, so the game proves it has five screens.
+// Screen keys, always hinted in the footer corner: PLAY / MAP 60 /
+// CHARMS 80 / LEDGER / HELP, so the game proves it has five screens.
 export const SCREENS = [
   { id: 'play', label: 'PLAY' },
-  { id: 'map', label: 'MAP 40' },
-  { id: 'codex', label: 'CHARMS 60' },
+  { id: 'map', label: 'MAP 60' },
+  { id: 'codex', label: 'CHARMS 80' },
   { id: 'ledger', label: 'LEDGER' },
   { id: 'help', label: 'HELP' },
 ];
