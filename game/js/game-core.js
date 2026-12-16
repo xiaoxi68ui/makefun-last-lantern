@@ -1,12 +1,14 @@
 // Core hunt state machine, DOM-free so node tests can play every scene
-// to completion: tap, find, miss, decoy, tools, bank, win and lose.
-import { sceneAt } from './scenes/40-scenes-10-heroes-4-skies.js';
-import { differencesFor } from './scenes/320-differences-8-per-scene.js';
+// to completion: tap a lie, name it from 3 tag cards to ring it found,
+// miss or misname and a lantern dies; tools, bank, win and lose.
+import { sceneAt } from './scenes/60-scenes-15-heroes-4-skies.js';
+import { differencesFor } from './scenes/480-differences-8-per-scene.js';
 import { decoysFor } from './scenes/3-moth-decoys-per-scene.js';
 import { freshCharges, toolById } from './tools/12-tools-all-real.js';
 import { wrongTap, MAX_LANTERNS } from './lantern/wrong-tap-puts-out-a-lantern.js';
 import { earnClue, spendClue, bankClue } from './economy/bank-the-clue-or-hunt-dark.js';
 import { scoreFind, breakStreak, starsFor } from './economy/combo-streak-scoring.js';
+import { pendingFor } from './lantern/name-the-lie-3-tag-cards.js';
 
 export function newHunt(sceneIndex, now = 0) {
   const scene = sceneAt(sceneIndex);
@@ -14,7 +16,7 @@ export function newHunt(sceneIndex, now = 0) {
     scene, sceneIndex: scene.index,
     diffs: differencesFor(scene.index),
     decoys: decoysFor(scene.index),
-    found: [], caughtMoths: 0, lanterns: MAX_LANTERNS,
+    found: [], pending: null, caughtMoths: 0, lanterns: MAX_LANTERNS,
     secondsLeft: scene.seconds, now, lastFindAt: now,
     score: 0, streak: 0, bestStreak: 0,
     clues: 1, cluesSpent: 0, cluesBanked: 0,
@@ -30,16 +32,15 @@ export const left = (s) => s.diffs.length - s.found.length;
 function say(s, toast) { s.toast = toast; s.toastAt = s.now; }
 export function tap(s, x, y) {
   if (s.over || s.paused) return { kind: 'ignored' };
+  // A lie is waiting to be named: taps elsewhere do nothing, the
+  // 3 tag cards (or keys 1/2/3) are the only move that counts.
+  if (s.pending) return { kind: 'pending', pending: s.pending };
   const hit = s.diffs.find((d) => !s.found.includes(d.slot)
     && Math.hypot(d.x - x, d.y - y) <= d.r);
   if (hit) {
-    s.found.push(hit.slot);
-    const since = s.now - s.lastFindAt;
-    const { gained } = scoreFind(s, since);
-    earnClue(s);
-    say(s, `FOUND: ${hit.name.toUpperCase()} +${gained}`);
-    if (s.found.length === s.diffs.length) { s.over = true; s.won = true; }
-    return { kind: 'found', diff: hit, gained };
+    s.pending = pendingFor(s.sceneIndex, hit);
+    say(s, 'NAME THE LIE — PICK ITS TAG');
+    return { kind: 'pending', diff: hit, pending: s.pending };
   }
   const moth = s.decoys.find((d) => Math.hypot(d.x - x, d.y - y) <= d.r);
   breakStreak(s);
@@ -47,6 +48,28 @@ export function tap(s, x, y) {
   say(s, moth ? `MOTH! ${r.toast}` : r.toast);
   if (r.lost) { s.over = true; s.won = false; }
   return { kind: moth ? 'moth' : 'miss', ...r };
+}
+// Name the pending lie from its 3 tag cards. Right: ring found, score
+// and a clue. Wrong: a lantern goes out and the lie stays tappable.
+export function chooseTag(s, index) {
+  if (s.over || s.paused || !s.pending) return { kind: 'ignored' };
+  const pending = s.pending;
+  const diff = s.diffs.find((d) => d.slot === pending.slot);
+  s.pending = null;
+  if (pending.choices[index] === pending.correct) {
+    s.found.push(diff.slot);
+    const since = s.now - s.lastFindAt;
+    const { gained } = scoreFind(s, since);
+    earnClue(s);
+    say(s, `FOUND: ${diff.name.toUpperCase()} +${gained}`);
+    if (s.found.length === s.diffs.length) { s.over = true; s.won = true; }
+    return { kind: 'found', diff, gained, tag: pending.correct };
+  }
+  breakStreak(s);
+  const r = wrongTap(s, s.scene.hero.street);
+  say(s, `WRONG NAME — ${r.toast}`);
+  if (r.lost) { s.over = true; s.won = false; }
+  return { kind: 'wrong-name', diff, ...r };
 }
 export function tick(s, dt) {
   if (s.over || s.paused) return;
