@@ -3,8 +3,15 @@
 // 12 tools really change state.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newHunt, tap, tick, useTool, bank, spendClueOnHint, starsFor } from '../game/js/game-core.js';
+import { newHunt, tap, chooseTag, tick, useTool, bank, spendClueOnHint, starsFor } from '../game/js/game-core.js';
 import { TOOLS } from '../game/js/tools/12-tools-all-real.js';
+import { tagForKind } from '../game/js/scenes/eight-lies-7-tags-18-kinds.js';
+
+// Tap a difference, then name it right from its 3 tag cards.
+function tapAndName(s, d) {
+  tap(s, d.x, d.y);
+  return chooseTag(s, s.pending.choices.indexOf(tagForKind(d.kind)));
+}
 
 test('six wrong taps put out six lanterns and lose', () => {
   const s = newHunt(0);
@@ -37,7 +44,7 @@ test('banking a clue pays +6s and +150, spending rings a hint', () => {
   assert.equal(s.secondsLeft, before + 6);
   assert.equal(s.score, 150);
   assert.equal(bank(s).ok, false); // no clues left
-  tap(s, s.diffs[0].x, s.diffs[0].y); // earn one back
+  tapAndName(s, s.diffs[0]); // earn one back
   assert.equal(spendClueOnHint(s).ok, true);
   assert.ok(s.hintUntil > s.now);
 });
@@ -68,15 +75,15 @@ test('freeze stops the clock, timeout loses, stars grade the win', () => {
   assert.equal(t.over, true);
   assert.equal(t.won, false);
   const w = newHunt(0);
-  for (const d of w.diffs) tap(w, d.x, d.y);
+  for (const d of w.diffs) tapAndName(w, d);
   assert.equal(starsFor(w), 3);
 });
 test('streak scoring rewards fast consecutive finds', () => {
   const s = newHunt(0);
-  tap(s, s.diffs[0].x, s.diffs[0].y);
+  tapAndName(s, s.diffs[0]);
   const first = s.score;
   s.now += 1;
-  tap(s, s.diffs[1].x, s.diffs[1].y);
+  tapAndName(s, s.diffs[1]);
   assert.ok(s.score - first > first, 'second find pays more');
   tap(s, 20, 500);
   assert.equal(s.streak, 0);
