@@ -1,11 +1,11 @@
 // Scene thumbnail strip along the footer of the map screen: eight
 // upcoming scenes at a glance, current one ringed.
-import { SCENES } from '../scenes/60-scenes-15-heroes-4-skies.js';
+import { SCENES } from '../scenes/120-scenes-15-heroes-8-skies.js';
 import { drawHero } from '../heroes/15-giant-heroes.js';
 
 export function drawThumbnailStrip(ctx, save, current, y = 612) {
   for (let i = 0; i < 8; i++) {
-    const idx = Math.min(59, Math.max(0, current - 2) + i);
+    const idx = Math.min(119, Math.max(0, current - 2) + i);
     const scene = SCENES[idx];
     const x = 36 + i * 152;
     const g = ctx.createLinearGradient(0, y, 0, y + 72);

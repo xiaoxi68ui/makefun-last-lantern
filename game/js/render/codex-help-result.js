@@ -1,12 +1,12 @@
-// Codex (80 charms), help overlay and the win/lose settlement card.
-import { CHARMS } from '../state/80-charms-codex.js';
+// Codex (140 charms), help overlay and the win/lose settlement card.
+import { CHARMS } from '../state/140-charms-codex.js';
 
 export function drawCodex(ctx, save) {
   ctx.fillStyle = '#171233'; ctx.fillRect(0, 0, 1280, 720);
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   ctx.fillStyle = '#ff8fa3';
   ctx.font = '900 54px system-ui, sans-serif';
-  ctx.fillText(`80 CHARMS — ${save.charms.length}/80`, 40, 54);
+  ctx.fillText(`140 CHARMS — ${save.charms.length}/140`, 40, 54);
   ctx.fillStyle = '#cfe0ff';
   ctx.font = '800 22px system-ui, sans-serif';
   ctx.fillText('One per scene, one per difference kind mastered, four street honors.', 40, 100);
@@ -37,7 +37,7 @@ export function drawHelp(ctx) {
     'Every find earns a clue. H spends it on a hint ring.',
     'B banks it instead: +6 seconds and +150 points, hunt on in the dark.',
     '12 tools (T), keyboard cursor (arrows + Enter), M map, C charms, L ledger.',
-    'Clear all 60 scenes before dawn. Press any key to play.',
+    'Clear all 120 scenes before dawn. Press any key to play.',
   ];
   ctx.fillStyle = '#fff8e7';
   ctx.font = '700 27px system-ui, sans-serif';

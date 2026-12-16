@@ -17,9 +17,9 @@ export function drawLedger(ctx, save) {
   ctx.fillText('Every lantern kept, every clue banked, every lie tagged.', 40, 98);
   const toolTotal = Object.values(save.toolUses).reduce((a, b) => a + b, 0);
   const cards = [
-    [`${totalStars(save)}/180`, 'STARS', '#ffd166'],
-    [`${save.charms.length}/80`, 'CHARMS', '#ff8fa3'],
-    [`${save.scenesWon}/60`, 'SCENES WON', '#7fe0c3'],
+    [`${totalStars(save)}/360`, 'STARS', '#ffd166'],
+    [`${save.charms.length}/140`, 'CHARMS', '#ff8fa3'],
+    [`${save.scenesWon}/120`, 'SCENES WON', '#7fe0c3'],
     [`${toolTotal}`, 'TOOL USES', '#8be9fd'],
     [`${save.banked}`, 'CLUES BANKED', '#c3a6ff'],
   ];
@@ -65,8 +65,8 @@ export function drawLedger(ctx, save) {
   let cx = 40;
   rows.forEach(({ tag, count }, i) => {
     const label = `${tag} ${count}`;
-    ctx.font = '900 21px system-ui, sans-serif';
-    const w = ctx.measureText(label).width + 30;
+    ctx.font = '900 19px system-ui, sans-serif';
+    const w = ctx.measureText(label).width + 24;
     ctx.fillStyle = '#221a4d';
     ctx.beginPath(); ctx.roundRect(cx, 620, w, 42, 12); ctx.fill();
     ctx.strokeStyle = chipColors[i % chipColors.length]; ctx.lineWidth = 2.5; ctx.stroke();
@@ -74,7 +74,7 @@ export function drawLedger(ctx, save) {
     ctx.textAlign = 'center';
     ctx.fillText(label, cx + w / 2, 642);
     ctx.textAlign = 'left';
-    cx += w + 14;
+    cx += w + 10;
   });
   ctx.fillStyle = '#b8aee0';
   ctx.font = '700 18px system-ui, sans-serif';

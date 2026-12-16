@@ -6,7 +6,7 @@ export const PANELS = [
   { x: 16, y: 92, w: 612, h: 512, label: 'THE TRUTH' },
   { x: 652, y: 92, w: 612, h: 512, label: 'ONE LAMP LIES' },
 ];
-export const STRIP = '60 SCENES · 480 DIFFERENCES · 12 TOOLS · 80 CHARMS';
+export const STRIP = '120 SCENES · 960 DIFFERENCES · 12 TOOLS · 140 CHARMS';
 export function panelAt(px, py) {
   for (let i = 0; i < PANELS.length; i++) {
     const p = PANELS[i];
