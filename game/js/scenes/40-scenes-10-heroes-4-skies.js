@@ -1,0 +1,36 @@
+// 40 scenes: 10 giant lantern-street heroes x 4 skies. Every scene is
+// a full spot-the-difference board with 8 named differences and 3 moth
+// decoys, so the campaign holds 320 differences in all.
+export const HEROES = [
+  { id: 'lantern-arch', name: 'Lantern Arch', street: 'EMBER ROW' },
+  { id: 'tea-tower', name: 'Tea Tower', street: 'STEAM ALLEY' },
+  { id: 'paper-whale', name: 'Paper Whale', street: 'KITE HARBOR' },
+  { id: 'moon-gate', name: 'Moon Gate', street: 'SILVER STEPS' },
+  { id: 'drum-bridge', name: 'Drum Bridge', street: 'ECHO CANAL' },
+  { id: 'spice-mill', name: 'Spice Mill', street: 'SAFFRON LANE' },
+  { id: 'cat-shrine', name: 'Cat Shrine', street: 'WHISKER COURT' },
+  { id: 'star-ferris', name: 'Star Ferris', street: 'COMET FAIR' },
+  { id: 'ink-pagoda', name: 'Ink Pagoda', street: 'BRUSH HILL' },
+  { id: 'dawn-ship', name: 'Dawn Ship', street: 'FIRST LIGHT PIER' },
+];
+export const SKIES = [
+  { id: 'dusk', name: 'Dusk', top: '#2b2350', mid: '#7a3b69', low: '#e8845c', glow: '#ffd9a0' },
+  { id: 'night', name: 'Night', top: '#101736', mid: '#27356e', low: '#4a5fa5', glow: '#cfe0ff' },
+  { id: 'festival', name: 'Festival', top: '#3a1454', mid: '#93336b', low: '#f2a65a', glow: '#ffe9b8' },
+  { id: 'dawn', name: 'Dawn', top: '#35507a', mid: '#c96f7b', low: '#ffc98a', glow: '#fff3cf' },
+];
+export const SCENES = [];
+for (let h = 0; h < HEROES.length; h++) {
+  for (let s = 0; s < SKIES.length; s++) {
+    const n = h * SKIES.length + s;
+    SCENES.push({
+      index: n,
+      hero: HEROES[h],
+      sky: SKIES[s],
+      title: `${HEROES[h].name} at ${SKIES[s].name}`,
+      seconds: 90 + (n % 5) * 10,
+      par: 8,
+    });
+  }
+}
+export const sceneAt = (i) => SCENES[((i % SCENES.length) + SCENES.length) % SCENES.length];
